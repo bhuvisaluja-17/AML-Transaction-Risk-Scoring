@@ -1,9 +1,11 @@
 # Anti-Money Laundering (AML) Transaction Risk Scoring & Alert Optimization
 
 An end-to-end AML analytics case study built on the **IBM AML Medium dataset (~31 million transactions)** using **DuckDB** and **SQL**. 
+
 **Find Dataset Here-** https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml?resource=download&select=HI-Small_Trans.csv
 
 This project demonstrates how iterative behavioral account features, time-window checks, and tiered operational controls reduce false-positive alerts while preserving laundering capture across complex typologies.
+
 📊 **View Live Interactive Dashboard-** 
 
 
@@ -38,6 +40,7 @@ In a live transaction monitoring environment, account-level behavioral scoring c
 
 All SQL scripts presented in execution order so the entire analytical pipeline can be inspected and reproduced cleanly:
 
+```text
 ├── LICENSE
 ├── README.md
 └── sql/
