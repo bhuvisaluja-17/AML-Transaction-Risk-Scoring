@@ -52,6 +52,7 @@ All SQL scripts presented in execution order so the entire analytical pipeline c
     ├── 06_risk_scored_v3.sql       # Enhanced scoring model with tighter channel and surge rules (v3)
     ├── 07_risk_scored_v4.sql       # Final window-function scoring model with passthrough and surge ratios (v4)
     └── 08_model_comparison.sql     # Diagnostic queries: overall capture/False Positives, typology capture, and v4 score bands
+```
 
 ---
 
