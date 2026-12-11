@@ -58,7 +58,7 @@ All SQL scripts presented in execution order so the entire analytical pipeline c
 
 ## 4. Analytical & Engineering Highlights
 
-**1. Scale Optimization on Local Hardware:** Engineered SQL transformations, daily pre-aggregations, and window functions in DuckDB (PRAGMA threads=4; PRAGMA memory_limit='6GB';) to process ~31 million transactions locally without memory spills.
+**1. Scale Optimization on Local Hardware:** Engineered SQL transformations, daily pre-aggregations, and window functions in DuckDB (PRAGMA threads=4; PRAGMA memory_limit='6GB';) to process ~32 million transactions locally without memory spills.
 
 **2. Data Hygiene & Pattern Reconciliation (01_tagged_txns.sql):** Converted the laundering patterns PDF to CSV in the terminal, loaded it directly into DuckDB (raw_patterns), extracted and parsed timestamps safely, deduplicated pattern records, and matched them to raw_txns.
 
@@ -80,7 +80,7 @@ The IBM AML dataset is generated using a multi-agent simulator rather than colle
 **1. Prepare the Raw Files:**
 * Download the IBM Transactions for Anti-Money Laundering (AML) Medium transaction CSV and patterns PDF (from Kaggle link shared above).
 * Convert the patterns PDF into a CSV via terminal commands and load it directly into DuckDB as raw_patterns.
-* Load the ~31M-row transaction CSV into DuckDB as raw_txns.
+* Load the ~32M-row transaction CSV into DuckDB as raw_txns.
 * Initialize DuckDB (aml.duckdb): Create/connect to your local DuckDB database and load raw_txns and raw_patterns.
 
 **2. Configure Resource Limits:**
