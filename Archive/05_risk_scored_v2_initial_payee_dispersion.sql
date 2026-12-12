@@ -1,6 +1,6 @@
 /*
-ARCHIVED: v2_risk_scored_initial with payee-dispersion clause
-Status: Superseded by sql/05_risk_scored_v2.sql (final revised logic)
+ARCHIVED: Second run of v2 (with payee-dispersion clause)
+Status: Superseded by sql/05_risk_scored_v2.sql (final logic)
 v2_initial vs v2_initial_payee_dispersion: Added payee-dispersion clause to address the fan-out capture gap
 Result at score >= 4: overall capture ~74% | fan-out capture ~82%
 Dependencies: Run after sql/01-04
