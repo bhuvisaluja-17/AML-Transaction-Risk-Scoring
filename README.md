@@ -32,7 +32,7 @@ In a live transaction monitoring environment, account-level behavioral scoring c
 | :--- | :--- | :--- |
 | **Risk Score = 6** | **Tier 1: Immediate Containment** | Place real-time transaction holds, restrict high-risk payment channels, or trigger step-up verification before funds clear. Represents the highest-conviction behavioral convergence. |
 | **Risk Score 4–5** | **Tier 2: Standard Alerts & Due Diligence** | Allow legitimate customer payments to clear without friction while routing the account-day into the compliance analyst queue for Enhanced Due Diligence (EDD) and review. |
-| **Risk Score >= 7** | **Tier 3: Model & Rule Diagnostics** | Route to specialist review for scoring model enhancement rather than account-level actioning. This prevents business flow disruption because at this score level false positives far outweigh genuine laundering capture. |
+| **Risk Score >= 7** | **Tier 3: Model & Rule Diagnostics** | Route to specialist review for scoring model enhancement rather than account-level actioning. This prevents business flow disruption because laundering capture is minimal compared to alert volume at this score level. |
 
 ---
 
