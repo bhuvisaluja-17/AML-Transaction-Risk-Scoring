@@ -1,5 +1,5 @@
 /*
-Description: Computes the broad baseline risk score on daily-level using payer, payee, and historical behavioral indicators.
+Description: Final v2 logic (see Archive folder for progression). Computes the broad baseline risk score on daily-level using payer, payee, and historical behavioral indicators.
 */
 
 
