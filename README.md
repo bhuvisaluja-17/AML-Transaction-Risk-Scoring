@@ -44,19 +44,37 @@ All SQL scripts presented in execution order so the entire analytical pipeline c
 ├── LICENSE
 ├── README.md
 └── sql/
-    ├── 01_tagged_txns.sql          # Deduplicates pattern labels, parses timestamps safely, joins laundering patterns to raw transactions
-    ├── 02_payer_features.sql       # Daily-level outbound account features (velocity, volume, channel shares, rolling windows)
-    ├── 03_payee_features.sql       # Daily-level inbound account features (incoming volume, distinct payers, pass-through cues)
-    ├── 04_payee_hist.sql           # Rolling 30-day historical inbound variables
-    ├── 05_risk_scored_v2.sql       # Baseline behavioral risk scoring model (v2)
-    ├── 06_risk_scored_v3.sql       # Enhanced scoring model with tighter channel and surge rules (v3)
-    ├── 07_risk_scored_v4.sql       # Final window-function scoring model with passthrough and surge ratios (v4)
-    └── 08_model_comparison.sql     # Diagnostic queries: overall capture/False Positives, typology capture, and v4 score bands
+    ├── 01_tagged_txns.sql                 # Deduplicates pattern labels, parses timestamps safely, joins laundering patterns to raw transactions
+    ├── 02_payer_features.sql              # Daily-level outbound account features (velocity, volume, channel shares, rolling windows)
+    ├── 03_payee_features.sql              # Daily-level inbound account features (incoming volume, distinct payers, pass-through cues)
+    ├── 04_payee_hist.sql                  # Rolling 30-day historical inbound variables
+    ├── 05_risk_scored_v2.sql              # Final baseline behavioral risk scoring model (v2)
+    ├── 06_risk_scored_v3.sql              # Enhanced scoring model with tighter channel and surge rules (v3)
+    ├── 07_risk_scored_v4.sql              # Final window-function scoring model with passthrough and surge ratios (v4)
+    └── 08_model_comparison.sql            # Diagnostic queries: overall capture/False Positives, typology capture, and v4 score bands
+└── archive/
+    ├── 05_risk_scored_v2_initial.sql      # First v2 run
+    ├── 05_risk_scored_v2_initial_         # Second v2 run (added payee dispersion to v2_initial)
+        _payee_dispersion.sql
 ```
 
 ---
 
-## 4. Analytical & Engineering Highlights
+## 4. Model Version History
+
+The scoring logic for v2 went through several iterations. Queries for the first two runs are in the Archive folder. 
+
+| Version | What changed | Overall capture (score >= 4) | Fan-out capture |
+|---|---|---|---|
+| v2 initial | Baseline payer, payee and historical signals | 54.86% | 36.87% |
+| v2 initial + payee dispersion | Added payee-dispersion clause to close the fan-out gap | 74.65% | 82.46% |
+| v2 (final) | Final baseline scoring logic | 66.67% | 79.21% |
+
+Payee dispersion was added to lift the fan-out capture. Minor threshold changes were then made to derive the final v2 logic. v3 and v4 were subsequently configured to balance laundering capture and false positives.
+
+--
+
+## 5. Analytical & Engineering Highlights
 
 **1. Scale Optimization on Local Hardware:** Engineered SQL transformations, daily pre-aggregations, and window functions in DuckDB (PRAGMA threads=4; PRAGMA memory_limit='6GB';) to process ~32 million transactions locally without memory spills.
 
@@ -66,7 +84,7 @@ All SQL scripts presented in execution order so the entire analytical pipeline c
 
 ---
 
-## 5. Synthetic Data & Caveats
+## 6. Synthetic Data & Caveats
 The IBM AML dataset is generated using a multi-agent simulator rather than collected from a live bank. While synthetic data makes large-scale experimentation and evaluation possible without privacy constraints, keep these caveats in mind when interpreting results:
 
 **1. Simulated patterns vs. real-world laundering:** Laundering typologies in the dataset follow programmed simulation rules and statistical distributions; real-world bad actors adapt continuously and have messier, less structured behavior.
@@ -75,7 +93,7 @@ The IBM AML dataset is generated using a multi-agent simulator rather than colle
 
 ---
 
-## 6. How to Reproduce
+## 7. How to Reproduce
 
 **1. Prepare the Raw Files:**
 * Download the IBM Transactions for Anti-Money Laundering (AML) Medium transaction CSV and patterns PDF (from Kaggle link shared above).
@@ -91,4 +109,5 @@ PRAGMA memory_limit='6GB';
 ```
 
 **3. Run Scripts Sequentially:**
-Execute sql/01_tagged_txns.sql through sql/08_model_comparison.sql in order to materialize the feature tables, generate risk_scored_v2 through risk_scored_v4, and output the comparison tables.
+* Execute sql/01_tagged_txns.sql through sql/08_model_comparison.sql in order to materialize the feature tables, generate risk_scored_v2 through risk_scored_v4, and output the comparison tables.
+* The archived queries in Archive folder are not part of the main pipeline. They have been added to record version-history and v2 iterations.
