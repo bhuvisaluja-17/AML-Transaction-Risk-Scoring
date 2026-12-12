@@ -4,7 +4,7 @@ An end-to-end AML analytics case study built on the **IBM AML Medium dataset (~3
 
 👩🏻‍💻 **Find Dataset Here-** https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml?resource=download&select=HI-Medium_Trans.csv
 
-This project demonstrates how iterative behavioral account features, time-window checks, and tiered operational controls reduce false-positive alerts while preserving laundering capture across complex typologies.
+This project demonstrates how iterative behavioral account features, time-window checks, and scoring-band tiers enable the balance between laundering-capture and false-positive alerts across complex typologies. This trade-off can then be turn into operational controls.
 
 📊 **View Live Interactive Dashboard-** https://public.tableau.com/shared/4BNFPZ8SH?:display_count=n&:origin=viz_share_link
 
@@ -15,7 +15,7 @@ This project demonstrates how iterative behavioral account features, time-window
 
 Traditional rule-based transaction monitoring systems frequently generate unsustainable false-positive rates that overwhelm compliance analysts, while failing to isolate multi-step laundering patterns like pass-through layering and rapid scatter-gather flows.
 
-Using a **daily-level account behavioral scoring architecture**, this case study progresses through three analytical iterations ('risk_scored_v2', 'risk_scored_v3', and 'risk_scored_v4') to balance **laundering day capture** against **overall alerts**:
+Using a **daily-level account behavioral scoring architecture**, this case study progresses through three final analytical iterations ('risk_scored_v2', 'risk_scored_v3', and 'risk_scored_v4'), preceeded by two archived runs for v2, to balance **laundering day capture** against **overall alerts**:
 * **`v2` (Broad Baseline):** Establishes high initial laundering capture using foundational payer, payee, and historical baseline signals, but generates high alert volume.
 * **`v3` (Precision Gating):** Tightens thresholds used in v2 and uses variables based on activity in the past 48-hours to determine unusual surge. False positives drop sharply while revealing capture trade-offs on specific typologies.
 * **`v4` (Final optimised iteration):** Introduces daily pre-aggregations and SQL window functions to evaluate 48-hour flow surges and pass-through ratios, recovering missed laundering days without reverting to `v2` alert volumes.
@@ -53,9 +53,8 @@ All SQL scripts presented in execution order so the entire analytical pipeline c
     ├── 07_risk_scored_v4.sql              # Final window-function scoring model with passthrough and surge ratios (v4)
     └── 08_model_comparison.sql            # Diagnostic queries: overall capture/False Positives, typology capture, and v4 score bands
 └── archive/
-    ├── 05_risk_scored_v2_initial.sql      # First v2 run
-    ├── 05_risk_scored_v2_initial_         # Second v2 run (added payee dispersion to v2_initial)
-        _payee_dispersion.sql
+    ├── 05_risk_scored_v2_initial.sql                              # First v2 run
+    ├── 05_risk_scored_v2_initial__payee_dispersion.sql            # Second v2 run (added payee dispersion to v2_initial)
 ```
 
 ---
@@ -72,7 +71,7 @@ The scoring logic for v2 went through several iterations. Queries for the first 
 
 Payee dispersion was added to lift the fan-out capture. Minor threshold changes were then made to derive the final v2 logic. v3 and v4 were subsequently configured to balance laundering capture and false positives.
 
---
+---
 
 ## 5. Analytical & Engineering Highlights
 
