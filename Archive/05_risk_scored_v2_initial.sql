@@ -6,6 +6,9 @@ Dependencies: Run after sql/01-04
 */
 
 
+PRAGMA threads=4;
+PRAGMA memory_limit='6GB';
+
 CREATE OR REPLACE TABLE risk_scored_v2_initial AS
 WITH combined AS (
   SELECT
