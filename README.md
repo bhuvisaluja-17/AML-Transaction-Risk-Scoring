@@ -6,7 +6,7 @@ An end-to-end AML analytics case study built on the **IBM AML HI-Medium dataset 
 
 This project demonstrates how iterative behavioral account features, time-window checks, and scoring-band tiers help balance laundering-capture and false-positive alerts across complex typologies, and how that trade-off can be turned into operational controls.
 
-📊 **View Live Interactive Dashboard-** https://public.tableau.com/shared/4BNFPZ8SH?:display_count=n&:origin=viz_share_link
+📊 **View Live Interactive Dashboard-** https://public.tableau.com/app/profile/bhuvi.saluja8276/viz/shared/4BNFPZ8SH
 
 
 ---
