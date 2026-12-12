@@ -1,6 +1,6 @@
 # Anti-Money Laundering (AML) Transaction Risk Scoring & Alert Optimization
 
-An end-to-end AML analytics case study built on the **IBM AML Medium dataset (~32 million transactions)** using **DuckDB** and **SQL**. 
+An end-to-end AML analytics case study built on the **IBM AML HI-Medium dataset (~32 million transactions)** using **DuckDB** and **SQL**. 
 
 👩🏻‍💻 **Find Dataset Here-** https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml?resource=download&select=HI-Medium_Trans.csv
 
@@ -95,7 +95,7 @@ The IBM AML dataset is generated using a multi-agent simulator rather than colle
 ## 7. How to Reproduce
 
 **1. Prepare the Raw Files:**
-* Download the IBM Transactions for Anti-Money Laundering (AML) Medium transaction CSV and patterns PDF (from Kaggle link shared above).
+* Download the IBM Transactions for Anti-Money Laundering (AML) HI-Medium transaction CSV and patterns PDF (from Kaggle link shared above).
 * Convert the patterns PDF into a CSV via terminal commands and load it directly into DuckDB as raw_patterns.
 * Load the ~32M-row transaction CSV into DuckDB as raw_txns.
 * Initialize DuckDB (aml.duckdb): Create/connect to your local DuckDB database and load raw_txns and raw_patterns.
