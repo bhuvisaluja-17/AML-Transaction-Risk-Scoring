@@ -1,8 +1,8 @@
 /*
-ARCHIVED: first run of v2 (initial baseline)
-Status: superseded by 05_risk_scored_v2.sql (revised logic)
-Result at score >= 4: fan-out capture 36.87% | overall capture 54.86%
-Dependencies: run after sql/01-04
+ARCHIVED: First run of v2 (initial baseline)
+Status: Superseded by Archive/05_risk_scored_v2_initial_payee_dispersion.sql (revised logic)
+Result at score >= 4: Fan-out capture 36.87% | Overall capture 54.86%
+Dependencies: Run after sql/01-04
 */
 
 
